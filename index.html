@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Forwards to the address in link.txt, or says that the app is not available. -->
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <title>Sales coaching</title>
+    <style>
+      html {
+        background: #080d27;
+        color: #f7f8fc;
+        font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      p {
+        margin: 0.25rem 0;
+      }
+      .en {
+        color: #aab1c9;
+        font-size: 0.9rem;
+      }
+      a {
+        color: #36d6f2;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="opening">
+        <p>Otevírám aplikaci…</p>
+        <p class="en">Opening the app…</p>
+      </div>
+      <div id="away" hidden>
+        <p>Aplikace teď není dostupná. Zkuste to prosím později.</p>
+        <p class="en">The app is not available right now. Please try again later.</p>
+        <p><a href="./">Zkusit znovu · Try again</a></p>
+      </div>
+    </main>
+    <script>
+      // link.txt holds the app's current address, or "offline". It is read past every cache: GitHub Pages lets
+      // browsers keep this page for ten minutes, and the address changes whenever the app is started again.
+      fetch('link.txt?t=' + Date.now(), { cache: 'no-store' })
+        .then((response) => (response.ok ? response.text() : ''))
+        .catch(() => '')
+        .then((text) => {
+          const link = text.trim()
+          if (/^https:\/\/[^\s"'<>]+$/.test(link)) {
+            location.replace(link)
+          } else {
+            document.getElementById('opening').hidden = true
+            document.getElementById('away').hidden = false
+          }
+        })
+    </script>
+  </body>
+</html>
